@@ -65,9 +65,9 @@ NLSRTL Version 12.2.0.1.0 - Production
 SQL>
 ```
 
-8. Set the environment variable `TNS_ADMIN` to a folder of your choice, e.g. your home directory, and create a file named `tnsnames.ora` in that folder.
+8. Set the environment variable `TNS_ADMIN` to a folder of your choice, e.g. your home directory, and create a file named `tnsnames.ora` in that folder. I set mine to `C:\Users\erik` on my Windows box.
 1. Use the host IP addresses as listed by `docker port` above, in my example, `32769`, to create the content of the file.
-Example content:
+Example content of my `C:\Users\erik\tnsnames.ora`:
 ```
 ORCLCDB=(DESCRIPTION=(ADDRESS=(PROTOCOL=TCP)(HOST=127.0.0.1)(PORT=32769))
     (CONNECT_DATA=(SERVER=DEDICATED)(SERVICE_NAME=ORCLCDB.localdomain)))
@@ -75,4 +75,10 @@ ORCLPDB1=(DESCRIPTION=(ADDRESS=(PROTOCOL=TCP)(HOST=127.0.0.1)(PORT=32769))
     (CONNECT_DATA=(SERVER=DEDICATED)(SERVICE_NAME=ORCLPDB1.localdomain)))
 ```
 9. Check the connection using **SQL\*Plus** from the host.
+- Download SQL*Plus, e.g. from https://www.oracle.com/database/technologies/sqlplus-cloud.html
+- Install it for your platform
+- Run it:
+```
+sqlplus sys/Oradoc_db1@ORCLCDB as sysdba
+```
 
